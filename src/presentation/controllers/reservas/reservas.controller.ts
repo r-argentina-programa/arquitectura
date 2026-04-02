@@ -6,11 +6,17 @@ import { ListarReservasUseCase } from '../../../application/use-cases/reservas/l
 import { ActualizarReservaUseCase } from '../../../application/use-cases/reservas/actualizar-reserva/actualizar-reserva.use-case';
 import { EliminarReservaUseCase } from '../../../application/use-cases/reservas/eliminar-reserva/eliminar-reserva.use-case';
 import { DevolverAutoUseCase } from '../../../application/use-cases/reservas/devolver-auto/devolver-auto.use-case';
+import { ConfirmarReservaUseCase } from '../../../application/use-cases/reservas/confirmar-reserva/confirmar-reserva.use-case';
+import { IniciarReservaUseCase } from '../../../application/use-cases/reservas/iniciar-reserva/iniciar-reserva.use-case';
+import { CancelarReservaUseCase } from '../../../application/use-cases/reservas/cancelar-reserva/cancelar-reserva.use-case';
 import { CrearReservaRequestDto } from '../../../application/use-cases/reservas/crear-reserva/crear-reserva.request.dto';
 import { ActualizarReservaRequestDto } from '../../../application/use-cases/reservas/actualizar-reserva/actualizar-reserva.request.dto';
 import { DevolverAutoRequestDto } from '../../../application/use-cases/reservas/devolver-auto/devolver-auto.request.dto';
 import { CrearReservaResponseDto } from '../../../application/use-cases/reservas/crear-reserva/crear-reserva.response.dto';
 import { ObtenerReservaResponseDto } from '../../../application/use-cases/reservas/obtener-reserva/obtener-reserva.response.dto';
+import { ConfirmarReservaResponseDto } from '../../../application/use-cases/reservas/confirmar-reserva/confirmar-reserva.response.dto';
+import { IniciarReservaResponseDto } from '../../../application/use-cases/reservas/iniciar-reserva/iniciar-reserva.response.dto';
+import { CancelarReservaResponseDto } from '../../../application/use-cases/reservas/cancelar-reserva/cancelar-reserva.response.dto';
 
 @ApiTags('Reservas')
 @Controller('reservas')
@@ -22,6 +28,9 @@ export class ReservasController {
     private readonly actualizarReservaUseCase: ActualizarReservaUseCase,
     private readonly eliminarReservaUseCase: EliminarReservaUseCase,
     private readonly devolverAutoUseCase: DevolverAutoUseCase,
+    private readonly confirmarReservaUseCase: ConfirmarReservaUseCase,
+    private readonly iniciarReservaUseCase: IniciarReservaUseCase,
+    private readonly cancelarReservaUseCase: CancelarReservaUseCase,
   ) {}
 
   @Post()
@@ -77,6 +86,36 @@ export class ReservasController {
   @ApiResponse({ status: 404, description: 'Reserva no encontrada' })
   async eliminar(@Param('id') id: string): Promise<void> {
     return this.eliminarReservaUseCase.execute(id);
+  }
+
+  @Post(':id/confirmar')
+  @ApiOperation({ summary: 'Confirmar una reserva pendiente' })
+  @ApiParam({ name: 'id', description: 'ID de la reserva' })
+  @ApiResponse({ status: 200, description: 'Reserva confirmada', type: ConfirmarReservaResponseDto })
+  @ApiResponse({ status: 400, description: 'La reserva no está pendiente' })
+  @ApiResponse({ status: 404, description: 'Reserva no encontrada' })
+  async confirmar(@Param('id') id: string): Promise<ConfirmarReservaResponseDto> {
+    return this.confirmarReservaUseCase.execute(id);
+  }
+
+  @Post(':id/iniciar')
+  @ApiOperation({ summary: 'Iniciar una reserva confirmada' })
+  @ApiParam({ name: 'id', description: 'ID de la reserva' })
+  @ApiResponse({ status: 200, description: 'Reserva iniciada', type: IniciarReservaResponseDto })
+  @ApiResponse({ status: 400, description: 'La reserva no está confirmada' })
+  @ApiResponse({ status: 404, description: 'Reserva no encontrada' })
+  async iniciar(@Param('id') id: string): Promise<IniciarReservaResponseDto> {
+    return this.iniciarReservaUseCase.execute(id);
+  }
+
+  @Post(':id/cancelar')
+  @ApiOperation({ summary: 'Cancelar una reserva pendiente o confirmada' })
+  @ApiParam({ name: 'id', description: 'ID de la reserva' })
+  @ApiResponse({ status: 200, description: 'Reserva cancelada', type: CancelarReservaResponseDto })
+  @ApiResponse({ status: 400, description: 'La reserva no puede cancelarse' })
+  @ApiResponse({ status: 404, description: 'Reserva no encontrada' })
+  async cancelar(@Param('id') id: string): Promise<CancelarReservaResponseDto> {
+    return this.cancelarReservaUseCase.execute(id);
   }
 
   @Post(':id/devolver')

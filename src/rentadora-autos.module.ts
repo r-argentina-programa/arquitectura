@@ -23,6 +23,9 @@ import { ListarReservasRepository } from './infrastructure/database/repositories
 import { ActualizarReservaRepository } from './infrastructure/database/repositories/reservas/actualizar-reserva.repository';
 import { EliminarReservaRepository } from './infrastructure/database/repositories/reservas/eliminar-reserva.repository';
 import { DevolverAutoRepository } from './infrastructure/database/repositories/reservas/devolver-auto.repository';
+import { ConfirmarReservaRepository } from './infrastructure/database/repositories/reservas/confirmar-reserva.repository';
+import { IniciarReservaRepository } from './infrastructure/database/repositories/reservas/iniciar-reserva.repository';
+import { CancelarReservaRepository } from './infrastructure/database/repositories/reservas/cancelar-reserva.repository';
 
 import { CrearAutoUseCase } from './application/use-cases/autos/crear-auto/crear-auto.use-case';
 import { ObtenerAutoUseCase } from './application/use-cases/autos/obtener-auto/obtener-auto.use-case';
@@ -42,6 +45,9 @@ import { ListarReservasUseCase } from './application/use-cases/reservas/listar-r
 import { ActualizarReservaUseCase } from './application/use-cases/reservas/actualizar-reserva/actualizar-reserva.use-case';
 import { EliminarReservaUseCase } from './application/use-cases/reservas/eliminar-reserva/eliminar-reserva.use-case';
 import { DevolverAutoUseCase } from './application/use-cases/reservas/devolver-auto/devolver-auto.use-case';
+import { ConfirmarReservaUseCase } from './application/use-cases/reservas/confirmar-reserva/confirmar-reserva.use-case';
+import { IniciarReservaUseCase } from './application/use-cases/reservas/iniciar-reserva/iniciar-reserva.use-case';
+import { CancelarReservaUseCase } from './application/use-cases/reservas/cancelar-reserva/cancelar-reserva.use-case';
 
 import { AutosController } from './presentation/controllers/autos/autos.controller';
 import { ClientesController } from './presentation/controllers/clientes/clientes.controller';
@@ -116,6 +122,18 @@ import { SqliteDriver } from '@mikro-orm/sqlite';
       provide: 'IDevolverAutoRepository',
       useClass: DevolverAutoRepository,
     },
+    {
+      provide: 'IConfirmarReservaRepository',
+      useClass: ConfirmarReservaRepository,
+    },
+    {
+      provide: 'IIniciarReservaRepository',
+      useClass: IniciarReservaRepository,
+    },
+    {
+      provide: 'ICancelarReservaRepository',
+      useClass: CancelarReservaRepository,
+    },
     CrearAutoUseCase,
     ObtenerAutoUseCase,
     ListarAutosUseCase,
@@ -132,6 +150,9 @@ import { SqliteDriver } from '@mikro-orm/sqlite';
     ActualizarReservaUseCase,
     EliminarReservaUseCase,
     DevolverAutoUseCase,
+    ConfirmarReservaUseCase,
+    IniciarReservaUseCase,
+    CancelarReservaUseCase,
   ],
   imports: [
     MikroOrmModule.forRoot({
