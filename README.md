@@ -5,6 +5,7 @@ Proyecto de ejemplo para demostrar **Clean Architecture** con NestJS y MikroORM.
 ## Slides de la Clase
 
 [Ver presentación](https://docs.google.com/presentation/d/1Hf2pUWK4uaJmgrl4XWM30xRTuxq7r3GYMjdX20GJkQc/edit?slide=id.g3d43dd60a97_0_249#slide=id.g3d43dd60a97_0_249)
+[Ver clase](https://www.youtube.com/watch?v=RltjVf7PaPA)
 
 ## Arquitectura
 
