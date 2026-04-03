@@ -14,6 +14,9 @@ import { ActualizarReservaRequestDto } from '../../../application/use-cases/rese
 import { DevolverAutoRequestDto } from '../../../application/use-cases/reservas/devolver-auto/devolver-auto.request.dto';
 import { CrearReservaResponseDto } from '../../../application/use-cases/reservas/crear-reserva/crear-reserva.response.dto';
 import { ObtenerReservaResponseDto } from '../../../application/use-cases/reservas/obtener-reserva/obtener-reserva.response.dto';
+import { ListarReservasResponseDto } from '../../../application/use-cases/reservas/listar-reservas/listar-reservas.response.dto';
+import { ActualizarReservaResponseDto } from '../../../application/use-cases/reservas/actualizar-reserva/actualizar-reserva.response.dto';
+import { DevolverAutoResponseDto } from '../../../application/use-cases/reservas/devolver-auto/devolver-auto.response.dto';
 import { ConfirmarReservaResponseDto } from '../../../application/use-cases/reservas/confirmar-reserva/confirmar-reserva.response.dto';
 import { IniciarReservaResponseDto } from '../../../application/use-cases/reservas/iniciar-reserva/iniciar-reserva.response.dto';
 import { CancelarReservaResponseDto } from '../../../application/use-cases/reservas/cancelar-reserva/cancelar-reserva.response.dto';
@@ -43,11 +46,11 @@ export class ReservasController {
 
   @Get()
   @ApiOperation({ summary: 'Listar todas las reservas' })
-  @ApiResponse({ status: 200, description: 'Lista de reservas', type: [CrearReservaResponseDto] })
+  @ApiResponse({ status: 200, description: 'Lista de reservas', type: ListarReservasResponseDto })
   async listar(
     @Query('autoId') autoId?: string,
     @Query('clienteId') clienteId?: string,
-  ): Promise<ObtenerReservaResponseDto[]> {
+  ): Promise<ListarReservasResponseDto> {
     if (autoId) {
       return this.listarReservasUseCase.executePorAuto(autoId);
     }
@@ -121,13 +124,13 @@ export class ReservasController {
   @Post(':id/devolver')
   @ApiOperation({ summary: 'Registrar la devolución de un auto' })
   @ApiParam({ name: 'id', description: 'ID de la reserva' })
-  @ApiResponse({ status: 200, description: 'Devolución registrada', type: CrearReservaResponseDto })
+  @ApiResponse({ status: 200, description: 'Devolución registrada', type: DevolverAutoResponseDto })
   @ApiResponse({ status: 400, description: 'La reserva no está en curso' })
   @ApiResponse({ status: 404, description: 'Reserva no encontrada' })
   async devolver(
     @Param('id') id: string,
     @Body() dto: DevolverAutoRequestDto,
-  ): Promise<ObtenerReservaResponseDto> {
+  ): Promise<DevolverAutoResponseDto> {
     return this.devolverAutoUseCase.execute(id, dto);
   }
 }

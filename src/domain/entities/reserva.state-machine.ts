@@ -1,4 +1,4 @@
-import { ESTADOS_RESERVA, EstadoReserva } from './reserva.entity';
+import { ESTADOS_RESERVA, EstadoReserva } from './reserva.constants';
 
 export type EventoReserva = 'confirmar' | 'iniciar' | 'completar' | 'cancelar';
 

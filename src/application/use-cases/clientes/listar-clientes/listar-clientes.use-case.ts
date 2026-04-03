@@ -1,6 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { IListarClientesRepository } from './listar-clientes.repository.interface';
-import { CrearClienteResponseDto } from '../crear-cliente/crear-cliente.response.dto';
+import { ListarClientesResponseDto, ClienteResponseDto } from './listar-clientes.response.dto';
 
 @Injectable()
 export class ListarClientesUseCase {
@@ -9,19 +9,21 @@ export class ListarClientesUseCase {
     private readonly repository: IListarClientesRepository,
   ) {}
 
-  async execute(): Promise<CrearClienteResponseDto[]> {
+  async execute(): Promise<ListarClientesResponseDto> {
     const clientes = await this.repository.listarTodos();
-    return clientes.map((cliente) =>
-      new CrearClienteResponseDto({
-        id: cliente.id,
-        nombre: cliente.nombre,
-        apellido: cliente.apellido,
-        dni: cliente.dni,
-        telefono: cliente.telefono,
-        email: cliente.email,
-        createdAt: cliente.createdAt,
-        updatedAt: cliente.updatedAt,
-      }),
-    );
+    return new ListarClientesResponseDto({
+      clientes: clientes.map((cliente) =>
+        new ClienteResponseDto({
+          id: cliente.id,
+          nombre: cliente.nombre,
+          apellido: cliente.apellido,
+          dni: cliente.dni,
+          telefono: cliente.telefono,
+          email: cliente.email,
+          createdAt: cliente.createdAt,
+          updatedAt: cliente.updatedAt,
+        }),
+      ),
+    });
   }
 }

@@ -27,3 +27,5 @@ coverage/
 
 # Misc
 *.tgz
+
+.claude

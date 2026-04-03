@@ -8,6 +8,9 @@ import { EliminarClienteUseCase } from '../../../application/use-cases/clientes/
 import { CrearClienteRequestDto } from '../../../application/use-cases/clientes/crear-cliente/crear-cliente.request.dto';
 import { ActualizarClienteRequestDto } from '../../../application/use-cases/clientes/actualizar-cliente/actualizar-cliente.request.dto';
 import { CrearClienteResponseDto } from '../../../application/use-cases/clientes/crear-cliente/crear-cliente.response.dto';
+import { ObtenerClienteResponseDto } from '../../../application/use-cases/clientes/obtener-cliente/obtener-cliente.response.dto';
+import { ListarClientesResponseDto } from '../../../application/use-cases/clientes/listar-clientes/listar-clientes.response.dto';
+import { ActualizarClienteResponseDto } from '../../../application/use-cases/clientes/actualizar-cliente/actualizar-cliente.response.dto';
 
 @ApiTags('Clientes')
 @Controller('clientes')
@@ -30,29 +33,29 @@ export class ClientesController {
 
   @Get()
   @ApiOperation({ summary: 'Listar todos los clientes' })
-  @ApiResponse({ status: 200, description: 'Lista de clientes', type: [CrearClienteResponseDto] })
-  async listar(): Promise<CrearClienteResponseDto[]> {
+  @ApiResponse({ status: 200, description: 'Lista de clientes', type: ListarClientesResponseDto })
+  async listar(): Promise<ListarClientesResponseDto> {
     return this.listarClientesUseCase.execute();
   }
 
   @Get(':id')
   @ApiOperation({ summary: 'Obtener un cliente por ID' })
   @ApiParam({ name: 'id', description: 'ID del cliente' })
-  @ApiResponse({ status: 200, description: 'Cliente encontrado', type: CrearClienteResponseDto })
+  @ApiResponse({ status: 200, description: 'Cliente encontrado', type: ObtenerClienteResponseDto })
   @ApiResponse({ status: 404, description: 'Cliente no encontrado' })
-  async obtener(@Param('id') id: string): Promise<CrearClienteResponseDto> {
+  async obtener(@Param('id') id: string): Promise<ObtenerClienteResponseDto> {
     return this.obtenerClienteUseCase.execute(id);
   }
 
   @Put(':id')
   @ApiOperation({ summary: 'Actualizar un cliente' })
   @ApiParam({ name: 'id', description: 'ID del cliente' })
-  @ApiResponse({ status: 200, description: 'Cliente actualizado', type: CrearClienteResponseDto })
+  @ApiResponse({ status: 200, description: 'Cliente actualizado', type: ActualizarClienteResponseDto })
   @ApiResponse({ status: 404, description: 'Cliente no encontrado' })
   async actualizar(
     @Param('id') id: string,
     @Body() dto: ActualizarClienteRequestDto,
-  ): Promise<CrearClienteResponseDto> {
+  ): Promise<ActualizarClienteResponseDto> {
     return this.actualizarClienteUseCase.execute(id, dto);
   }
 

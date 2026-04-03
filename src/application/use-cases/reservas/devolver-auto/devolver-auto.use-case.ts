@@ -1,7 +1,7 @@
 import { Inject, Injectable, NotFoundException, BadRequestException } from '@nestjs/common';
 import { IDevolverAutoRepository } from './devolver-auto.repository.interface';
 import { DevolverAutoRequestDto } from './devolver-auto.request.dto';
-import { ObtenerReservaResponseDto } from '../obtener-reserva/obtener-reserva.response.dto';
+import { DevolverAutoResponseDto } from './devolver-auto.response.dto';
 import { ESTADOS_RESERVA } from '../../../../domain/entities/reserva.entity';
 
 @Injectable()
@@ -11,7 +11,7 @@ export class DevolverAutoUseCase {
     private readonly repository: IDevolverAutoRepository,
   ) {}
 
-  async execute(id: string, dto: DevolverAutoRequestDto): Promise<ObtenerReservaResponseDto> {
+  async execute(id: string, dto: DevolverAutoRequestDto): Promise<DevolverAutoResponseDto> {
     const reserva = await this.repository.obtenerPorId(id);
     if (!reserva) {
       throw new NotFoundException('Reserva no encontrada');
@@ -33,7 +33,7 @@ export class DevolverAutoUseCase {
 
     const reservaActualizada = await this.repository.guardar(reserva);
 
-    return new ObtenerReservaResponseDto({
+    return new DevolverAutoResponseDto({
       id: reservaActualizada.id,
       autoId: reservaActualizada.autoId,
       clienteId: reservaActualizada.clienteId,

@@ -1,6 +1,6 @@
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { IObtenerClienteRepository } from './obtener-cliente.repository.interface';
-import { CrearClienteResponseDto } from '../crear-cliente/crear-cliente.response.dto';
+import { ObtenerClienteResponseDto } from './obtener-cliente.response.dto';
 
 @Injectable()
 export class ObtenerClienteUseCase {
@@ -9,13 +9,13 @@ export class ObtenerClienteUseCase {
     private readonly repository: IObtenerClienteRepository,
   ) {}
 
-  async execute(id: string): Promise<CrearClienteResponseDto> {
+  async execute(id: string): Promise<ObtenerClienteResponseDto> {
     const cliente = await this.repository.obtenerPorId(id);
     if (!cliente) {
       throw new NotFoundException('Cliente no encontrado');
     }
 
-    return new CrearClienteResponseDto({
+    return new ObtenerClienteResponseDto({
       id: cliente.id,
       nombre: cliente.nombre,
       apellido: cliente.apellido,

@@ -1,7 +1,7 @@
 import { Inject, Injectable, NotFoundException, BadRequestException } from '@nestjs/common';
 import { IActualizarClienteRepository } from './actualizar-cliente.repository.interface';
 import { ActualizarClienteRequestDto } from './actualizar-cliente.request.dto';
-import { CrearClienteResponseDto } from '../crear-cliente/crear-cliente.response.dto';
+import { ActualizarClienteResponseDto } from './actualizar-cliente.response.dto';
 
 @Injectable()
 export class ActualizarClienteUseCase {
@@ -10,7 +10,7 @@ export class ActualizarClienteUseCase {
     private readonly repository: IActualizarClienteRepository,
   ) {}
 
-  async execute(id: string, dto: ActualizarClienteRequestDto): Promise<CrearClienteResponseDto> {
+  async execute(id: string, dto: ActualizarClienteRequestDto): Promise<ActualizarClienteResponseDto> {
     const cliente = await this.repository.obtenerPorId(id);
     if (!cliente) {
       throw new NotFoundException('Cliente no encontrado');
@@ -24,6 +24,12 @@ export class ActualizarClienteUseCase {
     }
 
     if (dto.nombre !== undefined || dto.apellido !== undefined || dto.telefono !== undefined || dto.email !== undefined) {
+      if (dto.nombre !== undefined) {
+        cliente.actualizarNombre(dto.nombre);
+      }
+      if (dto.apellido !== undefined) {
+        cliente.actualizarApellido(dto.apellido);
+      }
       cliente.actualizarContacto(
         dto.telefono ?? cliente.telefono,
         dto.email ?? cliente.email,
@@ -32,7 +38,7 @@ export class ActualizarClienteUseCase {
 
     const clienteActualizado = await this.repository.guardar(cliente);
 
-    return new CrearClienteResponseDto({
+    return new ActualizarClienteResponseDto({
       id: clienteActualizado.id,
       nombre: clienteActualizado.nombre,
       apellido: clienteActualizado.apellido,

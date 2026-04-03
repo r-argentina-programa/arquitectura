@@ -2,10 +2,10 @@ import 'reflect-metadata';
 import { NestFactory } from '@nestjs/core';
 import { ValidationPipe } from '@nestjs/common';
 import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger';
-import { RentadoraAutosModule } from './rentadora-autos.module';
+import { AlquilerAutosModule } from './alquiler-autos.module';
 
 async function bootstrap() {
-  const app = await NestFactory.create(RentadoraAutosModule);
+  const app = await NestFactory.create(AlquilerAutosModule);
 
   app.useGlobalPipes(
     new ValidationPipe({

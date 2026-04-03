@@ -122,4 +122,14 @@ export class Cliente {
     this._email = email;
     this._updatedAt = new Date();
   }
+
+  actualizarNombre(nombre: string): void {
+    this._nombre = nombre;
+    this._updatedAt = new Date();
+  }
+
+  actualizarApellido(apellido: string): void {
+    this._apellido = apellido;
+    this._updatedAt = new Date();
+  }
 }

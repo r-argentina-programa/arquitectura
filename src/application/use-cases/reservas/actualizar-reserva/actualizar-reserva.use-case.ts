@@ -1,7 +1,7 @@
 import { Inject, Injectable, NotFoundException, BadRequestException } from '@nestjs/common';
 import { IActualizarReservaRepository } from './actualizar-reserva.repository.interface';
 import { ActualizarReservaRequestDto } from './actualizar-reserva.request.dto';
-import { ObtenerReservaResponseDto } from '../obtener-reserva/obtener-reserva.response.dto';
+import { ActualizarReservaResponseDto } from './actualizar-reserva.response.dto';
 import { ESTADOS_RESERVA } from '../../../../domain/entities/reserva.entity';
 
 @Injectable()
@@ -11,7 +11,7 @@ export class ActualizarReservaUseCase {
     private readonly repository: IActualizarReservaRepository,
   ) {}
 
-  async execute(id: string, dto: ActualizarReservaRequestDto): Promise<ObtenerReservaResponseDto> {
+  async execute(id: string, dto: ActualizarReservaRequestDto): Promise<ActualizarReservaResponseDto> {
     const reserva = await this.repository.obtenerPorId(id);
     if (!reserva) {
       throw new NotFoundException('Reserva no encontrada');
@@ -38,7 +38,7 @@ export class ActualizarReservaUseCase {
 
     const reservaActualizada = await this.repository.guardar(reserva);
 
-    return new ObtenerReservaResponseDto({
+    return new ActualizarReservaResponseDto({
       id: reservaActualizada.id,
       autoId: reservaActualizada.autoId,
       clienteId: reservaActualizada.clienteId,
